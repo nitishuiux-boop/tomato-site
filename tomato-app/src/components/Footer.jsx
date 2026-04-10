@@ -18,7 +18,7 @@ export default function Footer() {
   const [count, setCount] = useState(0);
 
   return (
-    <footer className="bg-gray-900 text-white py-16 px-4">
+    <footer className="bg-gray-900 text-white py-18 px-4">
       <div className="max-w-4xl mx-auto text-center">
         <div className="text-6xl mb-6 inline-block animate-wiggle">🍅</div>
         <h3 className="font-fredoka text-4xl font-bold mb-2">TOMATO WORLD</h3>

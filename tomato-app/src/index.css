@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-fredoka: 'Fredoka', sans-serif;
+  --font-nunito: 'Nunito', sans-serif;
+
+  /* Tomato palette */
+  --color-tomato-50:  #fff1f1;
+  --color-tomato-100: #ffd9d9;
+  --color-tomato-200: #ffb3b3;
+  --color-tomato-300: #ff7a7a;
+  --color-tomato-400: #ff4444;
+  --color-tomato-500: #e8182a;
+  --color-tomato-600: #cc0f1f;
+  --color-tomato-700: #a80d1a;
+  --color-tomato-800: #870e19;
+  --color-tomato-900: #70111a;
+
+  /* Leaf palette */
+  --color-leaf-50:  #f0fdf4;
+  --color-leaf-100: #dcfce7;
+  --color-leaf-200: #bbf7d0;
+  --color-leaf-300: #86efac;
+  --color-leaf-400: #4ade80;
+  --color-leaf-500: #22c55e;
+  --color-leaf-600: #16a34a;
+  --color-leaf-700: #15803d;
+  --color-leaf-800: #166534;
+  --color-leaf-900: #14532d;
+
+  /* Animations */
+  --animate-wiggle:  wiggle 0.6s ease-in-out infinite;
+  --animate-bounce2: bounce2 1.4s ease-in-out infinite;
+  --animate-pulse2:  pulse2 1.8s ease-in-out infinite;
+  --animate-splat:   splat 0.5s cubic-bezier(.36,.07,.19,.97) forwards;
+  --animate-float:   float 3.5s ease-in-out infinite;
+  --animate-drip:    drip 0.8s ease-out forwards;
+  --animate-shake:   shake 0.5s ease-in-out;
+  --animate-marquee: marquee 18s linear infinite;
+
+  @keyframes wiggle    { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes bounce2   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  @keyframes pulse2    { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  @keyframes splat     { 0% { transform: scale(0) rotate(0deg); opacity: 0; } 60% { transform: scale(1.15) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes float     { 0%,100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+  @keyframes drip      { 0% { transform: translateY(-40px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  @keyframes shake     { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+  @keyframes marquee   { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff5f5;
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Clay card shadows */
+.clay {
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.clay-red {
+  border: 3px solid #a80d1a;
+  box-shadow: 6px 6px 0 #a80d1a, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.clay-green {
+  border: 3px solid #15803d;
+  box-shadow: 6px 6px 0 #15803d, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.clay-yellow {
+  border: 3px solid #b45309;
+  box-shadow: 6px 6px 0 #b45309, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.clay-purple {
+  border: 3px solid #6d28d9;
+  box-shadow: 6px 6px 0 #6d28d9, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.clay-blue {
+  border: 3px solid #1d4ed8;
+  box-shadow: 6px 6px 0 #1d4ed8, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.clay-pink {
+  border: 3px solid #be185d;
+  box-shadow: 6px 6px 0 #be185d, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* Scrolling ticker */
+.ticker-wrap  { overflow: hidden; white-space: nowrap; }
+.ticker-inner { display: inline-block; animation: marquee 18s linear infinite; }
+
+/* Quiz button press */
+.quiz-btn:active { transform: scale(0.95) translateY(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; }
+}

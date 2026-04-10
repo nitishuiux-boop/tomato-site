@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOMATO — The Most Dramatic Fruit/Vegetable in the World</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React + Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            tomato: {
+              50:  '#fff1f1',
+              100: '#ffd9d9',
+              200: '#ffb3b3',
+              300: '#ff7a7a',
+              400: '#ff4444',
+              500: '#e8182a',
+              600: '#cc0f1f',
+              700: '#a80d1a',
+              800: '#870e19',
+              900: '#70111a',
+            },
+            leaf: {
+              50:  '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+          },
+          keyframes: {
+            wiggle:    { '0%,100%': { transform: 'rotate(-6deg)' }, '50%': { transform: 'rotate(6deg)' } },
+            bounce2:   { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            spin3d:    { '0%': { transform: 'rotateY(0deg)' }, '100%': { transform: 'rotateY(360deg)' } },
+            pulse2:    { '0%,100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.12)' } },
+            splat:     { '0%': { transform: 'scale(0) rotate(0deg)', opacity: '0' }, '60%': { transform: 'scale(1.15) rotate(-5deg)', opacity: '1' }, '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' } },
+            float:     { '0%,100%': { transform: 'translateY(0px) rotate(-2deg)' }, '50%': { transform: 'translateY(-12px) rotate(2deg)' } },
+            drip:      { '0%': { transform: 'translateY(-100%)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+            shake:     { '0%,100%': { transform: 'translateX(0)' }, '20%': { transform: 'translateX(-6px)' }, '40%': { transform: 'translateX(6px)' }, '60%': { transform: 'translateX(-4px)' }, '80%': { transform: 'translateX(4px)' } },
+            marquee:   { '0%': { transform: 'translateX(0%)' }, '100%': { transform: 'translateX(-50%)' } },
+          },
+          animation: {
+            wiggle:  'wiggle 0.6s ease-in-out infinite',
+            bounce2: 'bounce2 1.4s ease-in-out infinite',
+            spin3d:  'spin3d 3s linear infinite',
+            pulse2:  'pulse2 1.8s ease-in-out infinite',
+            splat:   'splat 0.5s cubic-bezier(.36,.07,.19,.97) forwards',
+            float:   'float 3.5s ease-in-out infinite',
+            drip:    'drip 0.8s ease-out forwards',
+            shake:   'shake 0.5s ease-in-out',
+            marquee: 'marquee 18s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #fff5f5; font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+
+    /* Clay card shadow */
+    .clay {
+      border: 3px solid rgba(0,0,0,0.08);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    .clay-red {
+      border: 3px solid #a80d1a;
+      box-shadow: 6px 6px 0 #a80d1a, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .clay-green {
+      border: 3px solid #15803d;
+      box-shadow: 6px 6px 0 #15803d, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .clay-yellow {
+      border: 3px solid #b45309;
+      box-shadow: 6px 6px 0 #b45309, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .clay-purple {
+      border: 3px solid #6d28d9;
+      box-shadow: 6px 6px 0 #6d28d9, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .clay-blue {
+      border: 3px solid #1d4ed8;
+      box-shadow: 6px 6px 0 #1d4ed8, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .clay-pink {
+      border: 3px solid #be185d;
+      box-shadow: 6px 6px 0 #be185d, inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+
+    /* Tomato splat blobs */
+    .blob {
+      position: absolute;
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* Ticker */
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-inner { display: inline-block; animation: marquee 18s linear infinite; }
+
+    /* Quiz button press effect */
+    .quiz-btn:active { transform: scale(0.95) translateY(3px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── DATA ─────────────────────────────────────────────────────────────── */
+const FACTS = [
+  { emoji: '🧬', color: 'red',    title: 'Fruit or Veggie?',    text: 'Botanically a FRUIT. Legally a vegetable (US Supreme Court, 1893). The tomato has been arguing in court longer than most humans have been alive.' },
+  { emoji: '💀', color: 'purple', title: 'Once Feared',         text: 'Europeans called it the "poison apple" for 200 years. They were eating off pewter plates — the acid leached lead. The plate was the murderer all along.' },
+  { emoji: '🌍', color: 'green',  title: 'World Domination',    text: 'Over 182 million tonnes grown per year. That\'s enough tomatoes to fill 72,800 Olympic swimming pools. Nobody asked for this stat but here we are.' },
+  { emoji: '💧', color: 'blue',   title: 'Mostly Water',        text: 'Tomatoes are 95% water. You\'re basically eating a very dramatic, red, slightly narcissistic glass of water.' },
+  { emoji: '🎨', color: 'pink',   title: 'Not Always Red',      text: 'Tomatoes were originally YELLOW. Spanish explorers called them "golden apple" (pomo d\'oro). Red is just their villain arc.' },
+  { emoji: '🚀', color: 'yellow', title: 'Space Tomatoes',      text: 'NASA grew tomatoes in space. Astronaut Frank Rubio accidentally lost one for 8 months. It was found shriveled. A space crime.' },
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    q: 'Your vibe at a party is:',
+    options: [
+      { text: 'Basking in the spotlight on a charcuterie board',  pts: 3 },
+      { text: 'Hiding in the soup, low-key essential',             pts: 1 },
+      { text: 'The dip everyone forgets is the real star',         pts: 2 },
+      { text: 'I AM the party. I AM the pizza.',                   pts: 4 },
+    ],
+  },
+  {
+    q: 'Someone calls you a vegetable. You:',
+    options: [
+      { text: 'File a lawsuit immediately',                          pts: 4 },
+      { text: 'Cry a little inside but stay juicy',                  pts: 2 },
+      { text: 'Correct them calmly with botanical facts',            pts: 1 },
+      { text: 'Throw yourself at them (La Tomatina style)',          pts: 3 },
+    ],
+  },
+  {
+    q: 'Your ideal living situation is:',
+    options: [
+      { text: 'Hanging in a vine mansion in the countryside',        pts: 3 },
+      { text: 'Canned and preserved — immortal',                     pts: 1 },
+      { text: 'Window sill with full sun exposure, very aesthetic',  pts: 2 },
+      { text: 'Already in someone\'s mouth. Peak purpose.',          pts: 4 },
+    ],
+  },
+  {
+    q: 'Your greatest fear is:',
+    options: [
+      { text: 'Being mistaken for a strawberry',   pts: 2 },
+      { text: 'Overripe-ness and irrelevance',     pts: 3 },
+      { text: 'A really sharp knife',              pts: 4 },
+      { text: 'Being used in a fruit salad',       pts: 1 },
+    ],
+  },
+];
+
+const RESULTS = [
+  { range: [4,8],   emoji: '🍅', title: 'Sun-Dried Tomato', desc: 'Leathery exterior, intensely concentrated personality. You are the tomato that has seen things. Speaks rarely but meaningfully. Pairs well with artisan cheese and existential dread.' },
+  { range: [9,11],  emoji: '🥫', title: 'Canned Tomato',    desc: 'Steady, reliable, underestimated. Everyone uses you but nobody thanks you. The backbone of civilization. You could survive a nuclear winter and still make a great pasta.' },
+  { range: [12,14], emoji: '🍿', title: 'Cherry Tomato',     desc: 'Chaotic little joy machine. Bounces off things. Pops unexpectedly. You have been lost under a refrigerator at least once. Impossible to dislike.' },
+  { range: [15,16], emoji: '🌋', title: 'Beefsteak Tomato',  desc: 'ENORMOUS personality. Unapologetically large. You take up space and make no apologies. You are the main character. Every salad needs you. You know this.' },
+];
+
+/* ── COMPONENTS ────────────────────────────────────────────────────────── */
+
+function Hero() {
+  const [splat, setSplat] = useState(false);
+
+  return (
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-red-50 via-orange-50 to-rose-100 px-4 pt-16 pb-24">
+      {/* Blobs */}
+      <div className="blob w-80 h-80 bg-tomato-400 top-[-60px] left-[-80px]" />
+      <div className="blob w-60 h-60 bg-leaf-400 bottom-10 right-[-40px]" />
+      <div className="blob w-40 h-40 bg-orange-300 top-20 right-20" />
+
+      {/* Ticker tape */}
+      <div className="ticker-wrap w-full bg-tomato-600 text-white py-2 mb-12 rotate-[-1.5deg] scale-x-110">
+        <div className="ticker-inner font-fredoka text-lg font-semibold tracking-wide">
+          {Array(6).fill('🍅 TOMATO &nbsp;&nbsp; · &nbsp;&nbsp; FRUIT NOT VEGGIE &nbsp;&nbsp; · &nbsp;&nbsp; EST. ~7000 BC &nbsp;&nbsp; · &nbsp;&nbsp; VERY DRAMATIC &nbsp;&nbsp; · &nbsp;&nbsp; LEGALLY COMPLICATED &nbsp;&nbsp; · &nbsp;&nbsp;').join('')}
+        </div>
+      </div>
+
+      {/* Giant tomato */}
+      <div
+        className="text-[9rem] leading-none cursor-pointer select-none mb-4 animate-float drop-shadow-2xl"
+        onClick={() => { setSplat(true); setTimeout(() => setSplat(false), 600); }}
+        title="Click me!"
+        role="button"
+        aria-label="Click the tomato"
+      >
+        🍅
+      </div>
+      {splat && (
+        <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-50">
+          <div className="text-[20rem] animate-splat leading-none">💥</div>
+        </div>
+      )}
+
+      <h1 className="font-fredoka text-6xl md:text-8xl font-bold text-tomato-700 text-center leading-tight drop-shadow-sm">
+        TOMATO
+      </h1>
+      <p className="font-fredoka text-2xl md:text-3xl text-tomato-500 mt-2 text-center">
+        The World's Most Misunderstood Produce
+      </p>
+      <p className="font-nunito text-base md:text-lg text-gray-600 mt-4 text-center max-w-xl leading-relaxed">
+        It's a fruit. It's a vegetable. It's a court case from 1893.<br />
+        It's red, it's round, it's <em>deeply</em> passionate about itself.
+      </p>
+
+      <div className="flex flex-col sm:flex-row gap-4 mt-10">
+        <a
+          href="#facts"
+          className="clay-red bg-tomato-600 text-white font-fredoka text-xl font-semibold px-8 py-3 rounded-2xl cursor-pointer hover:translate-y-[-3px] hover:shadow-xl transition-all duration-200 text-center"
+        >
+          Absorb the Facts
+        </a>
+        <a
+          href="#quiz"
+          className="clay-green bg-leaf-500 text-white font-fredoka text-xl font-semibold px-8 py-3 rounded-2xl cursor-pointer hover:translate-y-[-3px] hover:shadow-xl transition-all duration-200 text-center"
+        >
+          Take the Quiz
+        </a>
+      </div>
+
+      <p className="mt-8 text-sm text-gray-400 font-nunito animate-bounce2">↓ scroll if you dare ↓</p>
+    </section>
+  );
+}
+
+function FactCard({ fact, index }) {
+  const clayClass = {
+    red: 'clay-red bg-red-50',
+    green: 'clay-green bg-green-50',
+    yellow: 'clay-yellow bg-amber-50',
+    purple: 'clay-purple bg-purple-50',
+    blue: 'clay-blue bg-blue-50',
+    pink: 'clay-pink bg-pink-50',
+  }[fact.color] || 'clay bg-white';
+
+  return (
+    <div
+      className={`${clayClass} rounded-3xl p-6 flex flex-col gap-3 hover:translate-y-[-6px] hover:scale-[1.02] transition-all duration-200 cursor-default`}
+      style={{ animationDelay: `${index * 80}ms` }}
+    >
+      <div className="text-5xl">{fact.emoji}</div>
+      <h3 className="font-fredoka text-xl font-semibold text-gray-800">{fact.title}</h3>
+      <p className="font-nunito text-sm text-gray-600 leading-relaxed">{fact.text}</p>
+    </div>
+  );
+}
+
+function Facts() {
+  return (
+    <section id="facts" className="py-24 px-4 bg-gradient-to-b from-rose-50 to-orange-50">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-14">
+          <span className="font-fredoka text-lg font-semibold text-tomato-500 uppercase tracking-widest">Completely True Information</span>
+          <h2 className="font-fredoka text-5xl md:text-6xl font-bold text-tomato-700 mt-2">
+            Fun Facts 🍅
+          </h2>
+          <p className="font-nunito text-gray-500 mt-3 text-lg max-w-lg mx-auto">
+            Scientifically accurate. Emotionally devastating.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {FACTS.map((f, i) => <FactCard key={i} fact={f} index={i} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TomatoTimeline() {
+  const events = [
+    { year: '~7000 BC', icon: '🌱', label: 'Tomatoes domesticated in Mesoamerica. Nobody told Europe.' },
+    { year: '1521',     icon: '⛵', label: 'Conquistadors bring tomatoes to Europe. Europeans: "Ewww, poisonous."' },
+    { year: '1700s',    icon: '🇮🇹', label: 'Italians finally eat it. Pizza destiny: unlocked.' },
+    { year: '1893',     icon: '⚖️',  label: 'US Supreme Court: "Legally a vegetable." Botanists: "...No."' },
+    { year: '1978',     icon: '🏛️',  label: 'Arkansas makes tomato the official state fruit AND vegetable simultaneously. Cowardly.' },
+    { year: '2013',     icon: '🚀',  label: 'NASA grows tomatoes in space. One goes missing for 8 months. Still unsolved.' },
+  ];
+
+  return (
+    <section className="py-24 px-4 bg-white">
+      <div className="max-w-3xl mx-auto">
+        <div className="text-center mb-14">
+          <h2 className="font-fredoka text-5xl font-bold text-tomato-700">A Brief History of Drama</h2>
+          <p className="font-nunito text-gray-500 mt-2 text-lg">The tomato's chaotic journey through time</p>
+        </div>
+        <div className="relative">
+          {/* Vertical line */}
+          <div className="absolute left-5 top-0 bottom-0 w-1 bg-gradient-to-b from-tomato-400 via-leaf-400 to-tomato-400 rounded-full" />
+          <div className="flex flex-col gap-8 pl-16">
+            {events.map((e, i) => (
+              <div
+                key={i}
+                className="relative group"
+              >
+                {/* Dot */}
+                <div className="absolute -left-[3.25rem] top-1 w-10 h-10 rounded-full bg-tomato-500 border-4 border-white shadow-md flex items-center justify-center text-lg group-hover:scale-125 transition-transform duration-200">
+                  {e.icon}
+                </div>
+                <div className="clay bg-rose-50 rounded-2xl p-4 hover:translate-x-2 transition-transform duration-200">
+                  <span className="font-fredoka text-tomato-600 font-bold text-sm">{e.year}</span>
+                  <p className="font-nunito text-gray-700 mt-1">{e.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Quiz() {
+  const [step, setStep] = useState(0);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [shakingBtn, setShakingBtn] = useState(null);
+  const resultRef = useRef(null);
+
+  const handleAnswer = (pts, idx) => {
+    setShakingBtn(idx);
+    setTimeout(() => {
+      setShakingBtn(null);
+      const next = score + pts;
+      if (step + 1 >= QUIZ_QUESTIONS.length) {
+        setScore(next);
+        setDone(true);
+        setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      } else {
+        setScore(next);
+        setStep(step + 1);
+      }
+    }, 400);
+  };
+
+  const reset = () => { setStep(0); setScore(0); setDone(false); };
+
+  const result = RESULTS.find(r => score >= r.range[0] && score <= r.range[1]) || RESULTS[RESULTS.length - 1];
+
+  return (
+    <section id="quiz" className="py-24 px-4 bg-gradient-to-b from-orange-50 to-rose-100">
+      <div className="max-w-2xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="font-fredoka text-5xl md:text-6xl font-bold text-tomato-700">
+            What Kind of Tomato Are You?
+          </h2>
+          <p className="font-nunito text-gray-600 mt-3 text-lg">
+            A scientifically meaningless but spiritually vital quiz.
+          </p>
+        </div>
+
+        {!done ? (
+          <div className="clay-red bg-white rounded-3xl p-8">
+            {/* Progress */}
+            <div className="flex gap-2 mb-8">
+              {QUIZ_QUESTIONS.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-2 flex-1 rounded-full transition-all duration-300 ${i <= step ? 'bg-tomato-500' : 'bg-gray-200'}`}
+                />
+              ))}
+            </div>
+
+            <p className="font-nunito text-xs uppercase tracking-widest text-gray-400 mb-2">
+              Question {step + 1} of {QUIZ_QUESTIONS.length}
+            </p>
+            <h3 className="font-fredoka text-2xl font-semibold text-gray-800 mb-6 leading-snug">
+              {QUIZ_QUESTIONS[step].q}
+            </h3>
+
+            <div className="flex flex-col gap-3">
+              {QUIZ_QUESTIONS[step].options.map((opt, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleAnswer(opt.pts, i)}
+                  className={`quiz-btn clay bg-rose-50 rounded-2xl px-5 py-4 text-left font-nunito text-gray-700 font-semibold hover:bg-tomato-500 hover:text-white hover:clay-red transition-all duration-150 cursor-pointer ${shakingBtn === i ? 'animate-shake' : ''}`}
+                >
+                  {opt.text}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div ref={resultRef} className="clay-red bg-white rounded-3xl p-10 text-center animate-drip">
+            <div className="text-8xl mb-4 animate-bounce2">{result.emoji}</div>
+            <p className="font-nunito text-tomato-500 uppercase tracking-widest text-sm font-bold mb-2">You are…</p>
+            <h3 className="font-fredoka text-4xl font-bold text-tomato-700 mb-4">{result.title}</h3>
+            <p className="font-nunito text-gray-600 text-base leading-relaxed mb-8">{result.desc}</p>
+            <button
+              onClick={reset}
+              className="clay-green bg-leaf-500 text-white font-fredoka text-xl font-semibold px-8 py-3 rounded-2xl cursor-pointer hover:translate-y-[-3px] transition-all duration-200"
+            >
+              Retake (Denial is valid)
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function TomatoGallery() {
+  const varieties = [
+    { name: 'Beefsteak',   emoji: '🍅', adj: 'Main Character Energy',      color: 'bg-red-100',    ring: 'ring-red-400' },
+    { name: 'Cherry',      emoji: '🍒', adj: 'Chaotic Little Gremlin',      color: 'bg-rose-100',   ring: 'ring-rose-400' },
+    { name: 'Heirloom',    emoji: '🎨', adj: 'Artisanal & Slightly Smug',   color: 'bg-amber-100',  ring: 'ring-amber-400' },
+    { name: 'Roma',        emoji: '🫙', adj: 'Born for the Sauce',          color: 'bg-orange-100', ring: 'ring-orange-400' },
+    { name: 'Sun-Dried',   emoji: '☀️', adj: 'Dehydrated but Thriving',     color: 'bg-yellow-100', ring: 'ring-yellow-400' },
+    { name: 'Green',       emoji: '🫛', adj: 'Not Done Yet. Needs Therapy.', color: 'bg-green-100',  ring: 'ring-green-400' },
+  ];
+
+  return (
+    <section className="py-24 px-4 bg-white">
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-14">
+          <h2 className="font-fredoka text-5xl font-bold text-tomato-700">The Tomato Extended Universe</h2>
+          <p className="font-nunito text-gray-500 mt-2">Each one contains multitudes.</p>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+          {varieties.map((v, i) => (
+            <div
+              key={i}
+              className={`${v.color} ring-4 ${v.ring} rounded-3xl p-6 text-center hover:scale-105 hover:rotate-1 transition-all duration-200 cursor-default`}
+            >
+              <div className="text-5xl mb-3">{v.emoji}</div>
+              <div className="font-fredoka text-xl font-bold text-gray-800">{v.name}</div>
+              <div className="font-nunito text-xs text-gray-500 mt-1 italic">{v.adj}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SpinningTomato() {
+  return (
+    <section className="py-16 bg-tomato-600 overflow-hidden relative">
+      <div className="blob w-96 h-96 bg-tomato-400 opacity-30 top-[-60px] left-[-60px]" />
+      <div className="blob w-64 h-64 bg-red-800 opacity-20 bottom-0 right-0" />
+      <div className="max-w-3xl mx-auto text-center px-4 relative z-10">
+        <div className="text-7xl animate-pulse2 inline-block mb-4">🍅</div>
+        <h2 className="font-fredoka text-4xl md:text-5xl font-bold text-white mb-4">
+          "In a world of cucumbers,<br />dare to be a tomato."
+        </h2>
+        <p className="font-nunito text-red-200 text-lg">— Some Tomato, probably</p>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <footer className="bg-gray-900 text-white py-16 px-4">
+      <div className="max-w-4xl mx-auto text-center">
+        <div className="text-6xl mb-6 animate-wiggle inline-block">🍅</div>
+        <h3 className="font-fredoka text-4xl font-bold mb-2">TOMATO WORLD</h3>
+        <p className="font-nunito text-gray-400 text-sm mb-8">
+          No tomatoes were harmed in the making of this webpage.<br />
+          Several facts were slightly exaggerated for comedic effect.<br />
+          The tomato approves.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+          <button
+            onClick={() => setCount(c => c + 1)}
+            className="clay-red bg-tomato-600 text-white font-fredoka text-lg font-semibold px-6 py-3 rounded-2xl cursor-pointer hover:translate-y-[-3px] transition-all duration-200"
+          >
+            Respect the Tomato ({count})
+          </button>
+          <span className="font-nunito text-gray-500 text-sm">
+            {count === 0 && 'Click it. You know you want to.'}
+            {count >= 1 && count < 5 && 'The tomato nods appreciatively.'}
+            {count >= 5 && count < 15 && 'OK you can stop now... or don\'t.'}
+            {count >= 15 && count < 30 && 'The tomato is getting uncomfortable.'}
+            {count >= 30 && '🍅 TOMATO HAS ACHIEVED ENLIGHTENMENT 🍅'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm font-nunito text-gray-500 mb-10">
+          <div className="clay bg-gray-800 rounded-2xl p-4">
+            <div className="text-2xl mb-2">⚖️</div>
+            <strong className="text-gray-300">Legal Status</strong>
+            <p className="mt-1">Fruit (botanically)<br />Vegetable (legally)<br />Icon (spiritually)</p>
+          </div>
+          <div className="clay bg-gray-800 rounded-2xl p-4">
+            <div className="text-2xl mb-2">📊</div>
+            <strong className="text-gray-300">By the Numbers</strong>
+            <p className="mt-1">10,000+ varieties<br />182M tonnes/year<br />95% water content</p>
+          </div>
+          <div className="clay bg-gray-800 rounded-2xl p-4">
+            <div className="text-2xl mb-2">🏆</div>
+            <strong className="text-gray-300">Awards</strong>
+            <p className="mt-1">Most Litigated Produce<br />Best Supporting Role in Salads<br />Space Explorer (2013)</p>
+          </div>
+        </div>
+
+        <p className="font-nunito text-xs text-gray-600">
+          Made with 🍅 and mild obsession · Not affiliated with actual tomatoes · They can't read anyway
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Hero />
+      <Facts />
+      <TomatoTimeline />
+      <SpinningTomato />
+      <TomatoGallery />
+      <Quiz />
+      <Footer />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
